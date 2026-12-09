@@ -5,12 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NMMS MCQ Portal | WWW.TNCLASSROOM.COM</title>
 
-    <!-- Local Tailwind JS with CDN Fallback -->
-    <script src="/tailwind.js" onerror="this.onerror=null;this.src='https://cdn.tailwindcss.com';"></script>
+    <!-- Local Tailwind JS with reliable CDN Fallback -->
+    <script src="/tailwind.js"></script>
     <script>
-        if (typeof tailwind === 'undefined') {
-            document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
-        }
+        (function() {
+            if (!window.tailwind) {
+                var s = document.createElement('script');
+                s.src = 'https://cdn.tailwindcss.com';
+                s.async = false;
+                document.head.appendChild(s);
+            }
+        })();
     </script>
 
     <!-- Local Font Awesome CSS with CDN Fallback -->
@@ -114,12 +119,125 @@
         }
         .reg-btn:hover { background: #115e59; }
 
+        /* Quiz Container & Card Fallbacks */
+        #section-quiz {
+            min-height: 100vh;
+            padding: 16px 16px 140px 16px;
+            background: #ffffff;
+        }
+        .quiz-main-wrap {
+            max-width: 896px;
+            margin: 0 auto;
+        }
+        .timer-bar-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #f8fafc;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        .question-box-card {
+            background: #f0fdfa;
+            border: 1px solid #ccfbf1;
+            border-radius: 2rem;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        #options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        #options-list button {
+            width: 100%;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            text-align: left;
+            cursor: pointer;
+        }
+        #options-list button span:first-child {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f766e;
+            color: #ffffff;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 900;
+            margin-right: 14px;
+        }
+        .palette-box-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 1.5rem;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+        }
+        #question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .bottom-nav-fixed {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: center;
+            z-index: 40;
+            pointer-events: none;
+        }
+        .bottom-nav-inner {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 512px;
+            display: flex;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 1.5rem;
+        }
+        .bottom-nav-inner button {
+            padding: 14px 12px;
+            border-radius: 1rem;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+        }
+        .bottom-nav-inner button:first-child,
+        .bottom-nav-inner button:nth-child(2) {
+            flex: 1;
+            background: #f1f5f9;
+            color: #475569;
+        }
+        #btn-main {
+            flex: 2;
+            background: #0f766e;
+            color: #ffffff;
+            border-color: #0f766e;
+            text-transform: uppercase;
+        }
+
         /* Executive Theme Card Stylings */
         .stat-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
-            max-width: 56rem;
+            max-width: 896px;
             margin: 0 auto 24px auto;
         }
         .stat-card { background: white; border: 1px solid #cbd5e1; border-radius: 1rem; padding: 10px; text-align: center; }
@@ -130,7 +248,7 @@
         .p-current { border: 3px solid #0f172a; background: white; color: #0f172a; transform: scale(1.1); }
 
         .option-selected { background-color: #f0fdfa !important; border-color: #0f766e !important; box-shadow: 0 0 0 1px #0f766e; }
-        .glass-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-top: 1px solid #cbd5e1; }
+        .glass-nav { background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid #cbd5e1; }
 
         .quiz-footer { text-align: center; padding: 10px; font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #0f766e; opacity: 0.5; text-transform: uppercase; }
 
@@ -239,9 +357,9 @@
             <div class="stat-card"><p class="text-[9px] font-bold uppercase">Left</p><p id="stat-left" class="font-black">0</p></div>
         </div>
 
-        <div class="max-w-4xl mx-auto space-y-6">
+        <div class="quiz-main-wrap max-w-4xl mx-auto space-y-6">
             <!-- TIMER SECTION -->
-            <div class="flex justify-between items-center px-3 py-2 bg-slate-50/80 rounded-2xl border border-slate-200">
+            <div class="timer-bar-box flex justify-between items-center px-3 py-2 bg-slate-50/80 rounded-2xl border border-slate-200">
                 <span class="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-teal-600 animate-ping"></span> Question Time
                 </span>
@@ -250,22 +368,22 @@
                 </span>
             </div>
 
-            <div class="bg-teal-50 rounded-[2.5rem] p-6 md:p-10 border border-teal-100">
+            <div class="question-box-card bg-teal-50 rounded-[2.5rem] p-6 md:p-10 border border-teal-100">
                 <div id="img-container" class="hidden mb-4 text-center">
                     <img id="q-image" src="" alt="Question Diagram" referrerpolicy="no-referrer" loading="eager" class="max-h-64 mx-auto rounded-2xl shadow-sm bg-white object-contain">
                 </div>
                 <h2 id="q-text" class="text-lg md:text-xl font-bold text-gray-800 leading-relaxed"></h2>
             </div>
             <div id="options-list" class="space-y-3"></div>
-            <div class="bg-slate-50 p-6 rounded-[2rem] border border-slate-200">
+            <div class="palette-box-card bg-slate-50 p-6 rounded-[2rem] border border-slate-200">
                 <p class="text-[10px] font-black text-slate-400 uppercase mb-4 tracking-widest">Navigator</p>
                 <div id="question-palette" class="flex flex-wrap gap-2"></div>
             </div>
             <div class="quiz-footer">www.tnclassroom.com</div>
         </div>
 
-        <div class="fixed bottom-0 left-0 right-0 p-4 flex justify-center z-40">
-            <div class="w-full max-w-lg glass-nav rounded-3xl p-3 flex justify-between gap-2 shadow-2xl">
+        <div class="bottom-nav-fixed fixed bottom-0 left-0 right-0 p-4 flex justify-center z-40">
+            <div class="bottom-nav-inner w-full max-w-lg glass-nav rounded-3xl p-3 flex justify-between gap-2 shadow-2xl">
                 <button onclick="prevQuestion()" class="flex-1 py-4 bg-slate-100 text-slate-600 rounded-2xl font-bold text-xs">
                     <i class="fas fa-arrow-left mr-1"></i>PREV
                 </button>
