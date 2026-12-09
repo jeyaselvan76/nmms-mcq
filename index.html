@@ -4,23 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NMMS MCQ Portal | WWW.TNCLASSROOM.COM</title>
-
-    <!-- Local Tailwind JS with reliable CDN Fallback -->
-    <script src="/tailwind.js"></script>
-    <script>
-        (function() {
-            if (!window.tailwind) {
-                var s = document.createElement('script');
-                s.src = 'https://cdn.tailwindcss.com';
-                s.async = false;
-                document.head.appendChild(s);
-            }
-        })();
-    </script>
-
-    <!-- Local Font Awesome CSS with CDN Fallback -->
-    <link rel="stylesheet" href="/fontawesome.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';">
-
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8948542276785631" crossorigin="anonymous"></script>
     <script>
@@ -39,18 +23,7 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <style>
-        /* Critical Self-Contained Fallbacks for Slow Networks & In-App Browsers */
-        .hidden { display: none !important; }
-
-        *, *::before, *::after { box-sizing: border-box; }
-        body {
-            margin: 0;
-            -webkit-tap-highlight-color: transparent;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: #f0f4f8;
-            color: #1e293b;
-            min-height: 100vh;
-        }
+        body { -webkit-tap-highlight-color: transparent; font-family: sans-serif; background-color: #f0f4f8; }
 
         .tamil-fix, mjx-utext, mjx-c {
             font-family: 'Segoe UI', 'Latha', 'Tamil Sangam MN', sans-serif !important;
@@ -58,197 +31,16 @@
             display: inline-block !important;
         }
 
-        /* Top Subject Bar Fallback */
-        .top-subject-bar {
-            width: 100%;
-            padding: 10px 12px;
-            background: #ffffff;
-            text-align: center;
-            border-bottom: 1px solid #e2e8f0;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
-
-        /* Login Card Fallback */
-        .reg-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 85vh;
-            padding: 16px;
-        }
-        .reg-card {
-            width: 100%;
-            max-width: 448px;
-            background: #ffffff;
-            border-radius: 2.25rem;
-            padding: 2rem;
-            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
-            border-top: 8px solid #0f766e;
-        }
-        .reg-input {
-            width: 100%;
-            padding: 14px 16px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 1rem;
-            font-weight: 700;
-            color: #334155;
-            font-size: 15px;
-            outline: none;
-            display: block;
-            margin-bottom: 12px;
-        }
-        .reg-input:focus {
-            border-color: #0f766e;
-            background: #ffffff;
-        }
-        .reg-btn {
-            width: 100%;
-            background: #0f766e;
-            color: #ffffff;
-            padding: 16px;
-            border: none;
-            border-radius: 1rem;
-            font-weight: 900;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            box-shadow: 0 10px 15px -3px rgba(15, 118, 110, 0.25);
-        }
-        .reg-btn:hover { background: #115e59; }
-
-        /* Quiz Container & Card Fallbacks */
-        #section-quiz {
-            min-height: 100vh;
-            padding: 16px 16px 140px 16px;
-            background: #ffffff;
-        }
-        .quiz-main-wrap {
-            max-width: 896px;
-            margin: 0 auto;
-        }
-        .timer-bar-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            background: #f8fafc;
-            border-radius: 1rem;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 20px;
-        }
-        .question-box-card {
-            background: #f0fdfa;
-            border: 1px solid #ccfbf1;
-            border-radius: 2rem;
-            padding: 24px;
-            margin-bottom: 20px;
-        }
-        #options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-        #options-list button {
-            width: 100%;
-            padding: 16px;
-            display: flex;
-            align-items: center;
-            background: #ffffff;
-            border: 2px solid #e2e8f0;
-            border-radius: 1rem;
-            text-align: left;
-            cursor: pointer;
-        }
-        #options-list button span:first-child {
-            width: 32px;
-            height: 32px;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: #0f766e;
-            color: #ffffff;
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 900;
-            margin-right: 14px;
-        }
-        .palette-box-card {
-            background: #f8fafc;
-            padding: 20px;
-            border-radius: 1.5rem;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 16px;
-        }
-        #question-palette {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .bottom-nav-fixed {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 12px 16px;
-            display: flex;
-            justify-content: center;
-            z-index: 40;
-            pointer-events: none;
-        }
-        .bottom-nav-inner {
-            pointer-events: auto;
-            width: 100%;
-            max-width: 512px;
-            display: flex;
-            gap: 8px;
-            padding: 10px;
-            border-radius: 1.5rem;
-        }
-        .bottom-nav-inner button {
-            padding: 14px 12px;
-            border-radius: 1rem;
-            font-weight: 800;
-            font-size: 12px;
-            cursor: pointer;
-            border: 1px solid #cbd5e1;
-        }
-        .bottom-nav-inner button:first-child,
-        .bottom-nav-inner button:nth-child(2) {
-            flex: 1;
-            background: #f1f5f9;
-            color: #475569;
-        }
-        #btn-main {
-            flex: 2;
-            background: #0f766e;
-            color: #ffffff;
-            border-color: #0f766e;
-            text-transform: uppercase;
-        }
-
         /* Executive Theme Card Stylings */
-        .stat-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-            max-width: 896px;
-            margin: 0 auto 24px auto;
-        }
         .stat-card { background: white; border: 1px solid #cbd5e1; border-radius: 1rem; padding: 10px; text-align: center; }
-        .palette-btn { width: 35px; height: 35px; border-radius: 8px; font-weight: 800; font-size: 12px; transition: 0.2s; cursor: pointer; border: none; }
+        .palette-btn { width: 35px; height: 35px; border-radius: 8px; font-weight: 800; font-size: 12px; transition: 0.2s; cursor: pointer; }
         .p-unanswered { background: #e2e8f0; color: #64748b; }
         .p-answered { background: #0f766e; color: white; }
         .p-skipped { background: #d97706; color: white; }
         .p-current { border: 3px solid #0f172a; background: white; color: #0f172a; transform: scale(1.1); }
 
         .option-selected { background-color: #f0fdfa !important; border-color: #0f766e !important; box-shadow: 0 0 0 1px #0f766e; }
-        .glass-nav { background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid #cbd5e1; }
+        .glass-nav { background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); border-top: 1px solid #cbd5e1; }
 
         .quiz-footer { text-align: center; padding: 10px; font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #0f766e; opacity: 0.5; text-transform: uppercase; }
 
@@ -318,15 +110,15 @@
 </head>
 <body class="antialiased min-h-screen">
 
-    <div class="top-subject-bar w-full py-2 bg-white text-center border-b border-gray-200 sticky top-0 z-50">
-        <span id="display-subject" class="text-[#0f766e] font-black text-[11px] tracking-widest uppercase">LOADING...</span>
+    <div class="w-full py-2 bg-white text-center border-b border-gray-200 sticky top-0 z-50">
+        <span id="display-subject" class="text-[#0f766e] font-black text-[10px] tracking-widest uppercase">LOADING...</span>
     </div>
 
-    <div id="section-reg" class="reg-wrapper flex items-center justify-center min-h-[85vh] p-4">
-        <div class="reg-card w-full max-w-md bg-white rounded-[2.5rem] p-8 shadow-2xl border-t-8 border-[#0f766e]">
+    <div id="section-reg" class="flex items-center justify-center min-h-[85vh] p-4">
+        <div class="w-full max-w-md bg-white rounded-[2.5rem] p-8 shadow-2xl border-t-8 border-[#0f766e]">
 
             <div id="maintenance-block" class="hidden text-center py-6">
-                <div class="text-5xl mb-4"><i class="fas fa-tools text-amber-500"></i></div>
+                <div class="text-5xl mb-4">🚧</div>
                 <h2 class="text-xl font-black text-slate-800 uppercase mb-2">Portal Under Maintenance</h2>
                 <p class="text-sm font-bold text-slate-500 leading-relaxed">The NMMS assessment portal is temporarily closed for configuration updates. Please check back later.</p>
             </div>
@@ -334,15 +126,13 @@
             <div id="login-fields">
                 <h2 class="text-2xl font-black text-[#0f766e] text-center mb-6 uppercase">NMMS MCQ LOGIN</h2>
                 <div class="space-y-4">
-                    <input type="text" id="userName" class="reg-input w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Student Name">
-                    <input type="tel" id="userEmis" maxlength="10" inputmode="numeric" class="reg-input w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Enter EMIS ID / Mobile No (10 Digits)">
+                    <input type="text" id="userName" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Student Name">
+                    <input type="text" id="userEmis" maxlength="10" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Enter EMIS ID/Mobile No">
 
-                    <select id="userDistrict" class="reg-input w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-600">
+                    <select id="userDistrict" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-600 appearance-none">
                         <option value="">Select District</option>
                     </select>
-                    <button onclick="startQuiz()" class="reg-btn w-full bg-[#0f766e] hover:bg-teal-800 text-white py-4 rounded-2xl font-black shadow-lg transition">
-                        <i class="fas fa-play-circle mr-2"></i>START NMMS ASSESSMENT
-                    </button>
+                    <button onclick="startQuiz()" class="w-full bg-[#0f766e] hover:bg-teal-800 text-white py-4 rounded-2xl font-black shadow-lg transition">START NMMS ASSESSMENT</button>
                 </div>
             </div>
 
@@ -350,46 +140,42 @@
     </div>
 
     <div id="section-quiz" class="hidden min-h-screen p-4 pb-48 bg-white">
-        <div class="stat-grid max-w-4xl mx-auto grid grid-cols-4 gap-2 mb-6 text-slate-600">
+        <div class="max-w-4xl mx-auto grid grid-cols-4 gap-2 mb-6 text-slate-600">
             <div class="stat-card"><p class="text-[9px] font-bold uppercase">Total</p><p id="stat-total" class="font-black">0</p></div>
             <div class="stat-card"><p class="text-[9px] font-bold text-teal-600 uppercase">Done</p><p id="stat-answered" class="font-black text-teal-700">0</p></div>
             <div class="stat-card"><p class="text-[9px] font-bold text-amber-600 uppercase">SKIPPED</p><p id="stat-skipped" class="font-black text-amber-700">0</p></div>
             <div class="stat-card"><p class="text-[9px] font-bold uppercase">Left</p><p id="stat-left" class="font-black">0</p></div>
         </div>
 
-        <div class="quiz-main-wrap max-w-4xl mx-auto space-y-6">
+        <div class="max-w-4xl mx-auto space-y-6">
             <!-- TIMER SECTION -->
-            <div class="timer-bar-box flex justify-between items-center px-3 py-2 bg-slate-50/80 rounded-2xl border border-slate-200">
+            <div class="flex justify-between items-center px-3 py-2 bg-slate-50/80 rounded-2xl border border-slate-200">
                 <span class="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-teal-600 animate-ping"></span> Question Time
                 </span>
                 <span id="question-timer-badge" class="px-5 py-2 rounded-2xl text-base sm:text-lg font-mono font-black tracking-widest uppercase transition-all shadow-md bg-emerald-50 text-emerald-800 border-2 border-emerald-400">
-                    <i class="far fa-clock mr-1"></i>00:00
+                    ⏱ 00:00
                 </span>
             </div>
 
-            <div class="question-box-card bg-teal-50 rounded-[2.5rem] p-6 md:p-10 border border-teal-100">
+            <div class="bg-teal-50 rounded-[2.5rem] p-6 md:p-10 border border-teal-100">
                 <div id="img-container" class="hidden mb-4 text-center">
                     <img id="q-image" src="" alt="Question Diagram" referrerpolicy="no-referrer" loading="eager" class="max-h-64 mx-auto rounded-2xl shadow-sm bg-white object-contain">
                 </div>
                 <h2 id="q-text" class="text-lg md:text-xl font-bold text-gray-800 leading-relaxed"></h2>
             </div>
             <div id="options-list" class="space-y-3"></div>
-            <div class="palette-box-card bg-slate-50 p-6 rounded-[2rem] border border-slate-200">
+            <div class="bg-slate-50 p-6 rounded-[2rem] border border-slate-200">
                 <p class="text-[10px] font-black text-slate-400 uppercase mb-4 tracking-widest">Navigator</p>
                 <div id="question-palette" class="flex flex-wrap gap-2"></div>
             </div>
             <div class="quiz-footer">www.tnclassroom.com</div>
         </div>
 
-        <div class="bottom-nav-fixed fixed bottom-0 left-0 right-0 p-4 flex justify-center z-40">
-            <div class="bottom-nav-inner w-full max-w-lg glass-nav rounded-3xl p-3 flex justify-between gap-2 shadow-2xl">
-                <button onclick="prevQuestion()" class="flex-1 py-4 bg-slate-100 text-slate-600 rounded-2xl font-bold text-xs">
-                    <i class="fas fa-arrow-left mr-1"></i>PREV
-                </button>
-                <button onclick="skipQuestion()" class="flex-1 py-4 bg-amber-50 text-amber-700 rounded-2xl font-bold text-xs">
-                    <i class="fas fa-forward mr-1"></i>SKIP
-                </button>
+        <div class="fixed bottom-0 left-0 right-0 p-4 flex justify-center z-40">
+            <div class="w-full max-w-lg glass-nav rounded-3xl p-3 flex justify-between gap-2 shadow-2xl">
+                <button onclick="prevQuestion()" class="flex-1 py-4 bg-slate-100 text-slate-600 rounded-2xl font-bold text-xs">PREV</button>
+                <button onclick="skipQuestion()" class="flex-1 py-4 bg-amber-50 text-amber-700 rounded-2xl font-bold text-xs">SKIP</button>
                 <button id="btn-main" onclick="nextOrPreview()" class="flex-[2] py-4 bg-[#0f766e] text-white rounded-2xl font-black text-xs uppercase shadow-lg">Next</button>
             </div>
         </div>
@@ -429,7 +215,7 @@
                     <h2 class="text-6xl font-black text-teal-700 mb-2" id="display-score">0/0</h2>
                     <p class="text-sm font-bold text-slate-400 uppercase tracking-widest">NMMS Assessment Completed</p>
                     <div id="display-total-time" class="inline-block mt-3 px-5 py-2 rounded-2xl bg-slate-100 text-slate-800 border border-slate-200 font-mono font-black text-sm">
-                        Total Time Taken: 00m 00s
+                        ⏱ Total Time Taken: 00m 00s
                     </div>
                     <div id="user-details-pdf" class="mt-4 text-slate-700 font-bold text-sm bg-slate-50 p-4 rounded-xl border border-slate-200"></div>
                 </div>
@@ -441,12 +227,8 @@
                 </div>
             </div>
             <div class="flex flex-col gap-3">
-                <button onclick="downloadCorrectionPDF()" class="w-full bg-teal-700 text-white p-5 rounded-2xl font-black shadow-lg">
-                    <i class="fas fa-file-pdf mr-2"></i>DOWNLOAD NMMS REPORT PDF
-                </button>
-                <button onclick="location.reload()" class="w-full bg-slate-900 text-white p-5 rounded-2xl font-black shadow-xl">
-                    <i class="fas fa-times-circle mr-2"></i>CLOSE SESSION
-                </button>
+                <button onclick="downloadCorrectionPDF()" class="w-full bg-teal-700 text-white p-5 rounded-2xl font-black shadow-lg">📊 DOWNLOAD NMMS REPORT PDF</button>
+                <button onclick="location.reload()" class="w-full bg-slate-900 text-white p-5 rounded-2xl font-black shadow-xl">CLOSE SESSION</button>
             </div>
         </div>
     </div>
@@ -531,7 +313,7 @@
             function updateDisplay() {
                 const sec = questionTimes[currentIdx];
                 if (badge) {
-                    badge.innerHTML = `<i class="far fa-clock mr-1"></i>${formatTimeDisplay(sec)}`;
+                    badge.innerText = `⏱ ${formatTimeDisplay(sec)}`;
                     if (sec <= 60) {
                         badge.className = "px-5 py-2 rounded-2xl text-base sm:text-lg font-mono font-black tracking-widest uppercase transition-all shadow-md bg-emerald-50 text-emerald-800 border-2 border-emerald-400";
                     } else {
@@ -557,13 +339,13 @@
                 return `
                     <div class="anim-badge-card inline-flex flex-col items-center p-6 bg-gradient-to-b from-amber-50 via-yellow-50 to-amber-100 border-2 border-amber-300 rounded-3xl shadow-xl max-w-sm w-full mx-auto relative overflow-hidden">
                         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center text-3xl shadow-lg mb-3 anim-trophy">
-                            <i class="fas fa-trophy"></i>
+                            🏆
                         </div>
                         <span class="px-3.5 py-1 rounded-full bg-amber-500 text-white text-[10px] font-black tracking-widest uppercase mb-1.5 shadow-sm">
                             GOLD TIER • ${pct.toFixed(0)}%
                         </span>
                         <h4 class="text-lg font-black text-amber-950 flex items-center gap-1.5 leading-tight">
-                            Outstanding Achievement! <i class="fas fa-star text-amber-500 anim-star"></i>
+                            Outstanding Achievement! <span class="anim-star">⭐</span>
                         </h4>
                         <p class="text-xs font-bold text-amber-800 mt-1 tamil-fix">அருமையான செயல்திறன்! நீங்கள் NMMS தேர்வில் முழு வெற்றி பெற தகுதியுடையவர்!</p>
                     </div>
@@ -572,12 +354,12 @@
                 return `
                     <div class="anim-badge-card inline-flex flex-col items-center p-6 bg-gradient-to-b from-teal-50 via-emerald-50 to-teal-100 border-2 border-teal-300 rounded-3xl shadow-xl max-w-sm w-full mx-auto">
                         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-600 text-white flex items-center justify-center text-3xl shadow-lg mb-3 anim-pulse-badge">
-                            <i class="fas fa-medal"></i>
+                            🥈
                         </div>
                         <span class="px-3.5 py-1 rounded-full bg-teal-600 text-white text-[10px] font-black tracking-widest uppercase mb-1.5 shadow-sm">
                             SILVER TIER • ${pct.toFixed(0)}%
                         </span>
-                        <h4 class="text-lg font-black text-teal-950 leading-tight">Good Effort! Keep Pushing!</h4>
+                        <h4 class="text-lg font-black text-teal-950 leading-tight">Good Effort! Keep Pushing! 🎯</h4>
                         <p class="text-xs font-bold text-teal-800 mt-1 tamil-fix">சிறப்பான முயற்சி! மேலும் பயிற்சி செய்து 75% மதிப்பெண்ணை எட்டுங்கள்!</p>
                     </div>
                 `;
@@ -585,12 +367,12 @@
                 return `
                     <div class="anim-badge-card inline-flex flex-col items-center p-6 bg-gradient-to-b from-blue-50 via-indigo-50 to-blue-100 border-2 border-indigo-200 rounded-3xl shadow-lg max-w-sm w-full mx-auto">
                         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center text-3xl shadow-md mb-3 anim-trophy">
-                            <i class="fas fa-award"></i>
+                            🥉
                         </div>
                         <span class="px-3.5 py-1 rounded-full bg-indigo-600 text-white text-[10px] font-black tracking-widest uppercase mb-1.5 shadow-sm">
                             BRONZE TIER • ${pct.toFixed(0)}%
                         </span>
-                        <h4 class="text-lg font-black text-indigo-950 leading-tight">Nice Start! Practice More!</h4>
+                        <h4 class="text-lg font-black text-indigo-950 leading-tight">Nice Start! Practice More! 🚀</h4>
                         <p class="text-xs font-bold text-indigo-800 mt-1 tamil-fix">நல்ல தொடக்கம்! தவறான விடைகளை திருத்தி மீண்டும் பயிற்சி செய்யுங்கள்!</p>
                     </div>
                 `;
@@ -598,7 +380,7 @@
                 return `
                     <div class="anim-badge-card inline-flex flex-col items-center p-5 bg-gradient-to-b from-slate-50 to-slate-100 border-2 border-slate-200 rounded-3xl shadow-sm max-w-sm w-full mx-auto">
                         <div class="w-14 h-14 rounded-2xl bg-slate-300 text-slate-700 flex items-center justify-center text-2xl mb-2">
-                            <i class="fas fa-book-open"></i>
+                            📖
                         </div>
                         <span class="px-3 py-0.5 rounded-full bg-slate-400 text-white text-[10px] font-black tracking-widest uppercase mb-1">
                             PRACTICE NEEDED • ${pct.toFixed(0)}%
@@ -674,12 +456,12 @@
             } catch(err) { console.log("Remote security switch bypass verified."); }
         });
 
-        window.startQuiz = async function() {
+        async function startQuiz() {
             const name = document.getElementById('userName').value.trim();
             const EMIS = document.getElementById('userEmis').value.trim();
             const dist = document.getElementById('userDistrict').value;
 
-            if(!name || !/^\d{10}$/.test(EMIS) || !dist) return alert("Details invalid. Ensure EMIS ID / Mobile No is exactly 10 digits and all fields are selected.");
+            if(!name || EMIS.length !== 10 || !dist) return alert("Details invalid. Ensure EMIS ID is exactly 10 digits and all fields are selected.");
 
             try {
                 const maintenanceSnap = await window.getDoc(window.doc(window.db, "config", "portal"));
@@ -736,9 +518,9 @@
                 document.getElementById('section-quiz').classList.remove('hidden');
                 showQuestion();
             } catch (e) { alert("Load Error: " + e.message); }
-        };
+        }
 
-        window.showQuestion = function() {
+        function showQuestion() {
             const q = questions[currentIdx];
 
             let sectionBadgeHtml = '';
@@ -753,14 +535,15 @@
             }
 
             document.getElementById('q-text').innerHTML = sectionBadgeHtml + renderSafeText(q.question);
-            
+
             // Image Resolver & Retry logic
             const qImg = document.getElementById('q-image');
             const imgContainer = document.getElementById('img-container');
 
             if (isValidImageUrl(q.imageUrl)) {
                 const directCdnUrl = formatQuestionImageUrl(q.imageUrl);
-                
+
+                // Set fallback handler in case a particular endpoint times out
                 qImg.onerror = function() {
                     if (!this.dataset.retryAttempted) {
                         this.dataset.retryAttempted = "true";
@@ -806,18 +589,18 @@
             if (window.MathJax && window.MathJax.typesetPromise) {
                 window.MathJax.typesetPromise([document.getElementById('section-quiz')]);
             }
-        };
+        }
 
-        window.skipQuestion = function() {
+        function skipQuestion() {
             if (answers[currentIdx] === null) skipped[currentIdx] = true;
             if (currentIdx < questions.length - 1) { currentIdx++; showQuestion(); } else { showPreview(); }
-        };
+        }
 
-        window.nextOrPreview = function() {
+        function nextOrPreview() {
             if (currentIdx < questions.length - 1) { currentIdx++; showQuestion(); } else { showPreview(); }
-        };
+        }
 
-        window.prevQuestion = function() { if(currentIdx > 0) { currentIdx--; showQuestion(); } };
+        function prevQuestion() { if(currentIdx > 0) { currentIdx--; showQuestion(); } }
 
         function updatePalette() {
             const palette = document.getElementById('question-palette');
@@ -839,7 +622,7 @@
             document.getElementById('stat-left').innerText = questions.length - ans - skp;
         }
 
-        window.showPreview = function() {
+        function showPreview() {
             stopQuestionTimer();
             document.getElementById('section-quiz').classList.add('hidden');
             document.getElementById('section-preview').classList.remove('hidden');
@@ -856,13 +639,13 @@
             btn.innerText = allAnswered ? "Proceed to Submit" : "Complete all to submit";
             btn.style.opacity = allAnswered ? "1" : "0.5";
             btn.style.pointerEvents = allAnswered ? "auto" : "none";
-        };
+        }
 
-        window.backToQuiz = function() { document.getElementById('section-preview').classList.add('hidden'); document.getElementById('section-quiz').classList.remove('hidden'); };
-        window.backToSpecificQ = function(idx) { currentIdx = idx; backToQuiz(); showQuestion(); };
-        window.goToFeedback = function() { document.getElementById('section-preview').classList.add('hidden'); document.getElementById('section-feedback').classList.remove('hidden'); };
+        function backToQuiz() { document.getElementById('section-preview').classList.add('hidden'); document.getElementById('section-quiz').classList.remove('hidden'); }
+        function backToSpecificQ(idx) { currentIdx = idx; backToQuiz(); showQuestion(); }
+        function goToFeedback() { document.getElementById('section-preview').classList.add('hidden'); document.getElementById('section-feedback').classList.remove('hidden'); }
 
-        window.finalSubmitDirect = async function() {
+        async function finalSubmitDirect() {
             stopQuestionTimer();
             if (!quizEndTime) {
                 quizEndTime = Date.now();
@@ -908,7 +691,7 @@
                 if(isCorrect) score++;
 
                 const card = document.createElement('div');
-                card.className = `correction-card p-6 rounded-2xl border-l-8 mb-6 ${isCorrect ? 'border-teal-500 bg-teal-50' : 'border-red-500 bg-red-50'}`;
+                card.className = `correction-card p-6 rounded-2xl border-l-8 mb-6 ${isCorrect ? 'border-teal-500 bg-teal-50' : 'border-red-50 bg-red-50'}`;
 
                 let optionsHtml = '<div class="mt-3 space-y-2">';
                 questions[i].options.forEach((opt, optIdx) => {
@@ -963,7 +746,7 @@
 
                 const totalTimeEl = document.getElementById('display-total-time');
                 if (totalTimeEl) {
-                    totalTimeEl.innerText = `Total Time Taken: ${safeTimeString}`;
+                    totalTimeEl.innerText = `⏱ Total Time Taken: ${safeTimeString}`;
                 }
 
                 document.getElementById('section-feedback').classList.add('hidden');
@@ -979,7 +762,7 @@
                 btn.disabled = false;
                 btn.innerText = "Confirm Submit";
             }
-        };
+        }
 
         window.downloadCorrectionPDF = function() {
             const el = document.getElementById('pdf-content');
