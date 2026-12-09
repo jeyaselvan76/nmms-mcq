@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NMMS MCQ Portal | WWW.TNCLASSROOM.COM</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Local Font Awesome & Tailwind JS with automatic CDN fallback -->
+    <link rel="stylesheet" href="/fontawesome.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';">
+    <script src="/tailwind.js" onerror="this.onerror=null;this.src='https://cdn.tailwindcss.com';"></script>
+
+    <!-- Non-blocking deferred scripts so slow school internet never stalls UI -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8948542276785631" crossorigin="anonymous"></script>
     <script>
       window.MathJax = {
@@ -23,8 +28,253 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <style>
-        body { -webkit-tap-highlight-color: transparent; font-family: sans-serif; background-color: #f0f4f8; }
+        /* =====================================================================
+           OFFLINE / SLOW-NETWORK MIRROR OF ALL TAILWIND CLASSES USED IN THIS PAGE
+           Matches home Tailwind rendering 1:1 when /tailwind.js & CDN fail at school
+           ===================================================================== */
+        *, ::before, ::after { box-sizing: border-box; border: 0 solid #e5e7eb; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, p { margin: 0; }
+        button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; }
+        button { background: transparent; cursor: pointer; }
+        img { display: block; max-width: 100%; height: auto; }
 
+        .hidden { display: none !important; }
+        .block { display: block; }
+        .inline-block { display: inline-block; }
+        .inline-flex { display: inline-flex; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; }
+        .flex-\[2\] { flex: 2 1 0%; }
+        .flex-shrink-0 { flex-shrink: 0; }
+        .flex-grow { flex-grow: 1; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+        .w-2 { width: 0.5rem; }
+        .h-2 { height: 0.5rem; }
+        .w-5 { width: 1.25rem; }
+        .h-5 { height: 1.25rem; }
+        .w-8 { width: 2rem; }
+        .h-8 { height: 2rem; }
+        .w-14 { width: 3.5rem; }
+        .h-14 { height: 3.5rem; }
+        .w-16 { width: 4rem; }
+        .h-16 { height: 4rem; }
+        .w-full { width: 100%; }
+        .h-32 { height: 8rem; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-lg { max-width: 32rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-3xl { max-width: 48rem; }
+        .max-w-4xl { max-width: 56rem; }
+        .max-h-64 { max-height: 16rem; }
+        .min-h-\[85vh\] { min-height: 85vh; }
+        .min-h-\[90vh\] { min-height: 90vh; }
+        .min-h-screen { min-height: 100vh; }
+
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mr-2 { margin-right: 0.5rem; }
+        .mr-4 { margin-right: 1rem; }
+        .ml-auto { margin-left: auto; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+
+        .p-2 { padding: 0.5rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+        .p-10 { padding: 2.5rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pb-2 { padding-bottom: 0.5rem; }
+        .pb-32 { padding-bottom: 8rem; }
+        .pb-48 { padding-bottom: 12rem; }
+
+        .sticky { position: sticky; }
+        .fixed { position: fixed; }
+        .relative { position: relative; }
+        .top-0 { top: 0; }
+        .bottom-0 { bottom: 0; }
+        .left-0 { left: 0; }
+        .right-0 { right: 0; }
+        .z-40 { z-index: 40; }
+        .z-50 { z-index: 50; }
+        .overflow-hidden { overflow: hidden; }
+        .object-contain { object-fit: contain; }
+
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .font-medium { font-weight: 500; }
+        .font-bold { font-weight: 700; }
+        .font-black { font-weight: 900; }
+        .uppercase { text-transform: uppercase; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+
+        .text-\[8px\] { font-size: 8px; }
+        .text-\[9px\] { font-size: 9px; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        .text-6xl { font-size: 3.75rem; line-height: 1; }
+
+        .bg-white { background-color: #ffffff; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-50\/80 { background-color: rgba(248, 250, 252, 0.85); }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-slate-200 { background-color: #e2e8f0; }
+        .bg-slate-300 { background-color: #cbd5e1; }
+        .bg-slate-400 { background-color: #94a3b8; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-\[\#0f766e\] { background-color: #0f766e; }
+        .hover\:bg-teal-800:hover { background-color: #115e59; }
+        .bg-teal-50 { background-color: #f0fdfa; }
+        .bg-teal-100 { background-color: #ccfbf1; }
+        .bg-teal-200 { background-color: #99f6e4; }
+        .bg-teal-600 { background-color: #0d9488; }
+        .bg-teal-700 { background-color: #0f766e; }
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-blue-100 { background-color: #dbeafe; }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-red-50 { background-color: #fef2f2; }
+        .bg-red-200 { background-color: #fecaca; }
+
+        .text-white { color: #ffffff; }
+        .text-gray-700 { color: #374151; }
+        .text-gray-800 { color: #1f2937; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-800 { color: #1e293b; }
+        .text-\[\#0f766e\] { color: #0f766e; }
+        .text-teal-600 { color: #0d9488; }
+        .text-teal-700 { color: #0f766e; }
+        .text-teal-800 { color: #115e59; }
+        .text-teal-900 { color: #134e4a; }
+        .text-teal-950 { color: #042f2e; }
+        .text-emerald-800 { color: #065f46; }
+        .text-amber-600 { color: #d97706; }
+        .text-amber-700 { color: #b45309; }
+        .text-amber-800 { color: #92400e; }
+        .text-amber-950 { color: #451a03; }
+        .text-blue-800 { color: #1e40af; }
+        .text-indigo-800 { color: #3730a3; }
+        .text-indigo-950 { color: #1e1b4b; }
+        .text-red-500 { color: #ef4444; }
+        .text-red-600 { color: #dc2626; }
+        .text-red-800 { color: #991b1b; }
+
+        .border { border-width: 1px; }
+        .border-0 { border-width: 0; }
+        .border-2 { border-width: 2px; }
+        .border-t { border-top-width: 1px; }
+        .border-t-8 { border-top-width: 8px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-b-2 { border-bottom-width: 2px; }
+        .border-l-8 { border-left-width: 8px; }
+        .border-gray-100 { border-color: #f3f4f6; }
+        .border-gray-200 { border-color: #e5e7eb; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-\[\#0f766e\] { border-color: #0f766e; }
+        .border-teal-100 { border-color: #ccfbf1; }
+        .border-teal-300 { border-color: #5eead4; }
+        .border-teal-400 { border-color: #2dd4bf; }
+        .border-teal-500 { border-color: #14b8a6; }
+        .border-teal-900 { border-color: #134e4a; }
+        .border-emerald-400 { border-color: #34d399; }
+        .border-amber-300 { border-color: #fcd34d; }
+        .border-indigo-200 { border-color: #c7d2fe; }
+        .border-red-400 { border-color: #f87171; }
+        .border-red-500 { border-color: #ef4444; }
+
+        .rounded { border-radius: 0.25rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-\[2rem\] { border-radius: 2rem; }
+        .rounded-\[2\.5rem\] { border-radius: 2.5rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .outline-none { outline: none; }
+        .transition, .transition-all { transition: all 0.2s ease; }
+
+        @media (min-width: 640px) {
+            .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        }
+        @media (min-width: 768px) {
+            .md\:p-10 { padding: 2.5rem; }
+            .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        }
+
+        /* =====================================================================
+           ORIGINAL PORTAL CUSTOM STYLES
+           ===================================================================== */
         .tamil-fix, mjx-utext, mjx-c {
             font-family: 'Segoe UI', 'Latha', 'Tamil Sangam MN', sans-serif !important;
             font-style: normal !important;
@@ -129,10 +379,10 @@
                     <input type="text" id="userName" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Student Name">
                     <input type="text" id="userEmis" maxlength="10" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Enter EMIS ID/Mobile No">
 
-                    <select id="userDistrict" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-600 appearance-none">
+                    <select id="userDistrict" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-600">
                         <option value="">Select District</option>
                     </select>
-                    <button onclick="startQuiz()" class="w-full bg-[#0f766e] hover:bg-teal-800 text-white py-4 rounded-2xl font-black shadow-lg transition">START NMMS ASSESSMENT</button>
+                    <button id="btn-start-quiz" onclick="startQuiz()" class="w-full bg-[#0f766e] hover:bg-teal-800 text-white py-4 rounded-2xl font-black shadow-lg transition">START NMMS ASSESSMENT</button>
                 </div>
             </div>
 
@@ -448,10 +698,12 @@
             tnDistricts.forEach(d => distSelect.add(new Option(d, d)));
 
             try {
-                const maintenanceSnap = await window.getDoc(window.doc(window.db, "config", "portal"));
-                if (maintenanceSnap.exists() && maintenanceSnap.data().maintenance === true) {
-                    document.getElementById('login-fields').classList.add('hidden');
-                    document.getElementById('maintenance-block').classList.remove('hidden');
+                if (window.db) {
+                    const maintenanceSnap = await window.getDoc(window.doc(window.db, "config", "portal"));
+                    if (maintenanceSnap.exists() && maintenanceSnap.data().maintenance === true) {
+                        document.getElementById('login-fields').classList.add('hidden');
+                        document.getElementById('maintenance-block').classList.remove('hidden');
+                    }
                 }
             } catch(err) { console.log("Remote security switch bypass verified."); }
         });
@@ -463,22 +715,48 @@
 
             if(!name || EMIS.length !== 10 || !dist) return alert("Details invalid. Ensure EMIS ID is exactly 10 digits and all fields are selected.");
 
-            try {
-                const maintenanceSnap = await window.getDoc(window.doc(window.db, "config", "portal"));
-                if (maintenanceSnap.exists() && maintenanceSnap.data().maintenance === true) {
-                    alert("The assessment window has just closed.");
-                    location.reload();
-                    return;
-                }
+            const startBtn = document.getElementById('btn-start-quiz');
+            if (startBtn) {
+                startBtn.disabled = true;
+                startBtn.innerText = "LOADING QUESTIONS...";
+            }
 
+            try {
                 const quizInfo = resolveQuizDetails();
                 const targetQId = quizInfo.firestoreId;
                 isModelTestGlobal = quizInfo.isModelTest;
+                const cacheKey = `nmms_qs_cache_${targetQId}`;
 
-                const qSnap = await window.getDocs(window.query(window.collection(window.db, "quizzes", targetQId, "questions"), window.orderBy("qno")));
-                let fetchedQuestions = qSnap.docs.map(doc => doc.data());
+                let fetchedQuestions = [];
 
-                if (fetchedQuestions.length === 0) return alert(`NMMS Quiz data blank or not found for collection: ${targetQId}`);
+                try {
+                    if (!window.db) throw new Error("Database initializing");
+                    const maintenanceSnap = await window.getDoc(window.doc(window.db, "config", "portal"));
+                    if (maintenanceSnap.exists() && maintenanceSnap.data().maintenance === true) {
+                        alert("The assessment window has just closed.");
+                        location.reload();
+                        return;
+                    }
+
+                    const qSnap = await window.getDocs(window.query(window.collection(window.db, "quizzes", targetQId, "questions"), window.orderBy("qno")));
+                    fetchedQuestions = qSnap.docs.map(doc => doc.data());
+
+                    if (fetchedQuestions.length > 0) {
+                        try { localStorage.setItem(cacheKey, JSON.stringify(fetchedQuestions)); } catch (_) {}
+                    }
+                } catch (netErr) {
+                    const cached = localStorage.getItem(cacheKey);
+                    if (cached) {
+                        fetchedQuestions = JSON.parse(cached);
+                    } else {
+                        throw netErr;
+                    }
+                }
+
+                if (fetchedQuestions.length === 0) {
+                    if (startBtn) { startBtn.disabled = false; startBtn.innerText = "START NMMS ASSESSMENT"; }
+                    return alert(`NMMS Quiz data blank or not found for collection: ${targetQId}`);
+                }
 
                 if (isModelTestGlobal || fetchedQuestions.length === 90) {
                     isModelTestGlobal = true;
@@ -517,7 +795,10 @@
                 document.getElementById('section-reg').classList.add('hidden');
                 document.getElementById('section-quiz').classList.remove('hidden');
                 showQuestion();
-            } catch (e) { alert("Load Error: " + e.message); }
+            } catch (e) {
+                if (startBtn) { startBtn.disabled = false; startBtn.innerText = "START NMMS ASSESSMENT"; }
+                alert("Network slow or offline. Please retry once connected: " + e.message);
+            }
         }
 
         function showQuestion() {
@@ -765,6 +1046,10 @@
         }
 
         window.downloadCorrectionPDF = function() {
+            if (typeof html2pdf === 'undefined') {
+                alert("PDF generator is still loading due to slow school internet. Please wait a moment and try again, or use browser Print -> Save as PDF.");
+                return;
+            }
             const el = document.getElementById('pdf-content');
             const h = document.getElementById('pdf-header-brand');
             const f = document.getElementById('pdf-footer-brand');
