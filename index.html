@@ -790,8 +790,27 @@
 
                 try {
                     if (!window.db) throw new Error("Database initializing");
+
+                    // 1. Check subcollection: quizzes/{targetQId}/questions
                     const qSnap = await window.getDocs(window.query(window.collection(window.db, "quizzes", targetQId, "questions"), window.orderBy("qno")));
                     fetchedQuestions = qSnap.docs.map(doc => doc.data());
+
+                    // 2. Fallback: Check array/map field `questions` directly on quizzes/{targetQId}
+                    if (fetchedQuestions.length === 0) {
+                        const parentSnap = await window.getDoc(window.doc(window.db, "quizzes", targetQId));
+                        if (parentSnap.exists()) {
+                            const rawFieldQs = parentSnap.data().questions;
+                            if (Array.isArray(rawFieldQs)) {
+                                fetchedQuestions = rawFieldQs.filter(Boolean);
+                            } else if (rawFieldQs && typeof rawFieldQs === "object") {
+                                fetchedQuestions = Object.keys(rawFieldQs)
+                                    .sort((a, b) => Number(a) - Number(b))
+                                    .map(k => rawFieldQs[k])
+                                    .filter(Boolean);
+                            }
+                            fetchedQuestions.sort((a, b) => (Number(a.qno) || 0) - (Number(b.qno) || 0));
+                        }
+                    }
 
                     if (fetchedQuestions.length > 0) {
                         try { localStorage.setItem(cacheKey, JSON.stringify(fetchedQuestions)); } catch (_) {}
@@ -1026,7 +1045,7 @@
                 if(isCorrect) score++;
 
                 const card = document.createElement('div');
-                card.className = `correction-card p-6 rounded-2xl border-l-8 mb-6 ${isCorrect ? 'border-teal-500 bg-teal-50' : 'border-red-50 bg-red-50'}`;
+                card.className = `correction-card p-6 rounded-2xl border-l-8 mb-6 ${isCorrect ? 'border-teal-500 bg-teal-50' : 'border-red-500 bg-red-50'}`;
 
                 let optionsHtml = '<div class="mt-3 space-y-2">';
                 questions[i].options.forEach((opt, optIdx) => {
