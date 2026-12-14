@@ -377,11 +377,14 @@
                 <h2 class="text-2xl font-black text-[#0f766e] text-center mb-6 uppercase">NMMS MCQ LOGIN</h2>
                 <div class="space-y-4">
                     <input type="text" id="userName" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Student Name">
-                    <input type="text" id="userEmis" maxlength="10" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Enter EMIS ID/Mobile No">
+                    <input type="text" id="userEmis" inputmode="numeric" maxlength="10" oninput="this.value = this.value.replace(/\D/g, '')" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="Enter EMIS ID/Mobile No (10 Digits)">
 
                     <select id="userDistrict" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-600">
                         <option value="">Select District</option>
                     </select>
+
+                    <input type="text" id="userUdise" inputmode="numeric" maxlength="11" oninput="this.value = this.value.replace(/\D/g, '')" class="w-full p-4 bg-slate-50 border-0 rounded-2xl outline-none font-bold text-slate-700 placeholder-slate-400" placeholder="School UDISE Code (11 Digits - Optional)">
+
                     <button id="btn-start-quiz" onclick="startQuiz()" class="w-full bg-[#0f766e] hover:bg-teal-800 text-white py-4 rounded-2xl font-black shadow-lg transition">START NMMS ASSESSMENT</button>
                 </div>
             </div>
@@ -485,7 +488,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, getDocs, addDoc, doc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, addDoc, setDoc, doc, getDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
         const firebaseConfig = {
             apiKey: "AIzaSyBW92t7GWAf6vIHdJ83n7Nz7Io3y2GArVw",
             authDomain: "tnclassroom-mcq-new.firebaseapp.com",
@@ -497,12 +500,13 @@
         };
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        window.db = db; window.collection = collection; window.getDocs = getDocs; window.addDoc = addDoc; window.query = query; window.orderBy = orderBy; window.doc = doc; window.getDoc = getDoc;
+        window.db = db; window.collection = collection; window.getDocs = getDocs; window.addDoc = addDoc; window.setDoc = setDoc; window.query = query; window.where = where; window.orderBy = orderBy; window.doc = doc; window.getDoc = getDoc;
     </script>
 
     <script>
         const tnDistricts = ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kancheepuram", "Kanniyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivagangai", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"];
         let questions = []; let currentIdx = 0; let answers = []; let skipped = []; let isModelTestGlobal = false;
+        let currentAttemptNo = 1;
 
         let questionTimes = [];
         let timerInterval = null;
@@ -712,13 +716,15 @@
             const name = document.getElementById('userName').value.trim();
             const EMIS = document.getElementById('userEmis').value.trim();
             const dist = document.getElementById('userDistrict').value;
+            const udise = document.getElementById('userUdise').value.trim();
 
             if(!name || EMIS.length !== 10 || !dist) return alert("Details invalid. Ensure EMIS ID is exactly 10 digits and all fields are selected.");
+            if(udise && !/^\d{11}$/.test(udise)) return alert("UDISE Code is optional, but if entered it must be exactly 11 digits.");
 
             const startBtn = document.getElementById('btn-start-quiz');
             if (startBtn) {
                 startBtn.disabled = true;
-                startBtn.innerText = "LOADING QUESTIONS...";
+                startBtn.innerText = "CHECKING ELIGIBILITY...";
             }
 
             try {
@@ -726,18 +732,64 @@
                 const targetQId = quizInfo.firestoreId;
                 isModelTestGlobal = quizInfo.isModelTest;
                 const cacheKey = `nmms_qs_cache_${targetQId}`;
+                const localAttemptCountKey = `nmms_attempts_count_${targetQId}_${EMIS}`;
+
+                // Read dynamic attempt limit from config/portal (default = 1; 0 = unlimited)
+                let maxAllowedAttempts = 1;
+                if (window.db) {
+                    try {
+                        const portalSnap = await window.getDoc(window.doc(window.db, "config", "portal"));
+                        if (portalSnap.exists()) {
+                            const pData = portalSnap.data();
+                            if (pData.maintenance === true) {
+                                alert("The assessment window has just closed.");
+                                location.reload();
+                                return;
+                            }
+                            if (typeof pData.maxAttempts === "number") {
+                                maxAllowedAttempts = pData.maxAttempts;
+                            }
+                        }
+                    } catch (_) {}
+                }
+
+                // Count prior submissions in Firestore + localStorage for this EMIS + Quiz ID
+                let priorAttempts = parseInt(localStorage.getItem(localAttemptCountKey) || "0", 10);
+                let lastScoreText = "";
+
+                if (window.db && window.where) {
+                    try {
+                        const attemptQuery = window.query(
+                            window.collection(window.db, "results"),
+                            window.where("mobile", "==", EMIS),
+                            window.where("quizId", "==", targetQId)
+                        );
+                        const attemptSnap = await window.getDocs(attemptQuery);
+                        priorAttempts = attemptSnap.size;
+                        localStorage.setItem(localAttemptCountKey, String(priorAttempts));
+
+                        if (priorAttempts > 0) {
+                            const sortedDocs = attemptSnap.docs
+                                .map(d => d.data())
+                                .sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+                            const lastDoc = sortedDocs[0];
+                            lastScoreText = ` (Last Score: ${lastDoc.score}/${lastDoc.total})`;
+                        }
+                    } catch (_) {}
+                }
+
+                if (maxAllowedAttempts > 0 && priorAttempts >= maxAllowedAttempts) {
+                    if (startBtn) { startBtn.disabled = false; startBtn.innerText = "START NMMS ASSESSMENT"; }
+                    return alert(`Attempt Limit Reached: EMIS/Mobile ${EMIS} has already used ${priorAttempts} of ${maxAllowedAttempts} allowed attempt(s) for ${quizInfo.displayTitle}${lastScoreText}.`);
+                }
+
+                currentAttemptNo = priorAttempts + 1;
+                if (startBtn) startBtn.innerText = "LOADING QUESTIONS...";
 
                 let fetchedQuestions = [];
 
                 try {
                     if (!window.db) throw new Error("Database initializing");
-                    const maintenanceSnap = await window.getDoc(window.doc(window.db, "config", "portal"));
-                    if (maintenanceSnap.exists() && maintenanceSnap.data().maintenance === true) {
-                        alert("The assessment window has just closed.");
-                        location.reload();
-                        return;
-                    }
-
                     const qSnap = await window.getDocs(window.query(window.collection(window.db, "quizzes", targetQId, "questions"), window.orderBy("qno")));
                     fetchedQuestions = qSnap.docs.map(doc => doc.data());
 
@@ -774,7 +826,7 @@
                     questions = fetchedQuestions;
                 }
 
-                localStorage.setItem('tnSession', JSON.stringify({name, mobile: EMIS, dist, qId: targetQId, assignedSet: quizInfo.assignedSet}));
+                localStorage.setItem('tnSession', JSON.stringify({name, mobile: EMIS, dist, udise, qId: targetQId, assignedSet: quizInfo.assignedSet, attemptNo: currentAttemptNo}));
 
                 const savedAnswers = localStorage.getItem('tnAnswers');
                 if (savedAnswers) {
@@ -939,9 +991,10 @@
             btn.disabled = true;
             btn.innerText = "SUBMITTING...";
 
-            const name = document.getElementById('userName').value;
-            const EMIS = document.getElementById('userEmis').value;
+            const name = document.getElementById('userName').value.trim();
+            const EMIS = document.getElementById('userEmis').value.trim();
             const dist = document.getElementById('userDistrict').value;
+            const udise = document.getElementById('userUdise').value.trim();
 
             const quizInfo = resolveQuizDetails();
             const quizId = quizInfo.firestoreId;
@@ -950,6 +1003,7 @@
             const safeName = escapeHTML(name);
             const safeEmis = escapeHTML(EMIS);
             const safeDist = escapeHTML(dist);
+            const safeUdise = udise ? escapeHTML(udise) : "Not Provided";
             const safeTitle = escapeHTML(subjectTitle);
             const safeTimeString = escapeHTML(totalTimeString);
 
@@ -958,8 +1012,8 @@
                     <p style="font-size: 14px; color: #0f766e; font-weight: 900; text-transform: uppercase; border-bottom: 1px solid #ddd; padding-bottom: 4px;">NMMS Subject: ${safeTitle}</p>
                 </div>
                 <p>Name: ${safeName} | EMIS ID: ${safeEmis}</p>
-                <p>District: ${safeDist} | Date: ${new Date().toLocaleDateString()}</p>
-                <p style="margin-top: 4px; color: #0f766e; font-weight: 800;">Total Duration: ${safeTimeString}</p>
+                <p>District: ${safeDist} | UDISE: ${safeUdise} | Date: ${new Date().toLocaleDateString()}</p>
+                <p style="margin-top: 4px; color: #0f766e; font-weight: 800;">Total Duration: ${safeTimeString} | Attempt #${currentAttemptNo}</p>
             `;
 
             let score = 0;
@@ -997,11 +1051,14 @@
 
             try {
                 const feedbackVal = document.getElementById('feedbackText') ? document.getElementById('feedbackText').value : "";
+                const resultDocId = `${quizId}_${EMIS}_att${currentAttemptNo}`;
 
-                await window.addDoc(window.collection(window.db, "results"), {
+                await window.setDoc(window.doc(window.db, "results", resultDocId), {
                     name,
                     mobile: EMIS,
                     dist,
+                    udise: udise || "",
+                    attemptNo: currentAttemptNo,
                     feedback: feedbackVal,
                     score,
                     total: questions.length,
@@ -1013,6 +1070,7 @@
                     assignedSet: quizInfo.assignedSet || 'NONE'
                 });
 
+                localStorage.setItem(`nmms_attempts_count_${quizId}_${EMIS}`, String(currentAttemptNo));
                 localStorage.removeItem('tnAnswers');
                 localStorage.removeItem('tnSession');
 
